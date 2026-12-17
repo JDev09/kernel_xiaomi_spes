@@ -1,16 +1,20 @@
-name: Build Kernel spes 4.19 BPF
+name: Build Kernel spes 4.19 (BakaSU)
 
 on:
   workflow_dispatch:
+
+concurrency:
+  group: kernel-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   Build-Kernel:
     runs-on: ubuntu-24.04
     permissions:
-      contents: read
+      contents: write
 
     steps:
-      - name: Build Kernel spes 4.19 BPF
+      - name: Build Kernel spes 4.19
         uses: dabao1955/kernel_build_action@main
         with:
           kernel-url: https://github.com/JDev09/kernel_xiaomi_spes/
@@ -24,4 +28,5 @@ jobs:
           ksu-other: false
           anykernel3: true
           anykernel3-url: https://github.com/JDev09/AnyKernel3
-          extra-make-args: LLVM=1 LLVM_IAS=1
+          ccache: true
+          extra-make-args: '["LLVM=1","LLVM_IAS=1"]'
